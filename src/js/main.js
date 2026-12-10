@@ -63,3 +63,26 @@
   }), { threshold: 0.15 });
   document.querySelectorAll('.fade').forEach((el) => io.observe(el));
 })();
+
+// Video YouTube a clic: prima del clic nessuna richiesta a YouTube (regole privacy)
+(() => {
+  const EN = document.documentElement.lang === 'en';
+  document.querySelectorAll('.yt[data-yt]').forEach((box) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'yt__play';
+    b.setAttribute('aria-label', (EN ? 'Play video: ' : 'Guarda il video: ') + (box.dataset.titolo || 'YouTube'));
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>';
+    const p = document.createElement('p');
+    p.className = 'yt__nota';
+    p.textContent = EN ? 'Clicking loads the video from YouTube.' : 'Cliccando, il video viene caricato da YouTube.';
+    box.append(b, p);
+    box.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1';
+      f.title = box.dataset.titolo || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    }, { once: true });
+  });
+})();

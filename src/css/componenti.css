@@ -164,3 +164,13 @@ body.lb-aperto { overflow: hidden; }
   .galleria__traccia { scroll-behavior: auto; }
   .galleria__traccia img { transition: none; }
 }
+
+/* Video YouTube: si carica solo al clic (regole privacy — nessuna richiesta a YouTube prima) */
+.yt { position: relative; aspect-ratio: 16/9; background: #000; cursor: pointer; overflow: hidden; margin: 20px 0; }
+.pag-video .yt { margin: 0; }
+.yt img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; opacity: .85; transition: opacity .3s; }
+.yt:hover img { opacity: 1; }
+.yt__play { position: absolute; top: 50%; left: 50%; width: 76px; height: 76px; transform: translate(-50%, -50%); border: 1px solid #fff; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.yt__play svg { width: 26px; height: 26px; margin-left: 4px; fill: currentColor; }
+.yt__nota { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); margin: 0; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; margin: 0 !important; }
